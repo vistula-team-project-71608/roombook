@@ -119,7 +119,7 @@ The tests use a separate in-memory database and do not change `roombook.db`.
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/api/rooms` | List rooms |
+| GET | `/api/rooms` | List rooms, optional `building` |
 | GET | `/api/rooms/available` | Find free rooms |
 | GET | `/api/rooms/{id}` | Get a room |
 | POST | `/api/rooms` | Add a room |
@@ -169,6 +169,12 @@ Sending the same request again returns `409 Conflict`:
 {
   "detail": "Room A101 is taken from 10:00 to 12:00 (Java laboratory)"
 }
+```
+
+### List rooms in one building
+
+```
+GET /api/rooms?building=Building%20A
 ```
 
 ### Find free rooms

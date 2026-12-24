@@ -33,8 +33,11 @@ def upcoming_reservations(room_id: int):
 
 
 @router.get("", response_model=list[RoomOut])
-def list_rooms(db: Session = Depends(get_db)):
-    return db.scalars(select(Room).order_by(Room.name)).all()
+def list_rooms(building: str | None = None, db: Session = Depends(get_db)):
+    query = select(Room).order_by(Room.name)
+    if building is not None:
+        query = query.where(func.lower(Room.building) == building.strip().lower())
+    return db.scalars(query).all()
 
 
 @router.get("/available", response_model=list[RoomOut])

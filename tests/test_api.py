@@ -71,6 +71,23 @@ def test_room_name_must_be_unique(client, room):
     assert client.post("/api/rooms", json=data).status_code == 409
 
 
+def test_rooms_are_filtered_by_building(client, room):
+    response = client.post(
+        "/api/rooms",
+        json={"name": "B200", "building": "Building B", "capacity": 50},
+    )
+    assert response.status_code == 201
+
+    def names(**params):
+        rooms = client.get("/api/rooms", params=params).json()
+        return [item["name"] for item in rooms]
+
+    assert names() == ["A101", "B200"]
+    assert names(building="Building B") == ["B200"]
+    assert names(building="building b") == ["B200"]
+    assert names(building="Library") == []
+
+
 def test_reservation_crud(client, room):
     created = client.post("/api/reservations", json=booking(room))
     assert created.status_code == 201
