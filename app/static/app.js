@@ -8,6 +8,8 @@ const $ = (selector, parent = document) => parent.querySelector(selector);
 const reservationForm = $("#reservation-form");
 const roomForm = $("#room-form");
 const searchForm = $("#search-form");
+const buildingFilter = $("#building-filter");
+const organizerFilter = $("#organizer-filter");
 
 function toIsoDate(date) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -81,11 +83,20 @@ async function loadSchedule() {
     if (day !== state.day) return;
     state.rooms = rooms;
     state.reservations = reservations;
+    updateBuildings();
     renderSchedule();
     renderRooms();
   } catch (error) {
     showMessage(error.message);
   }
+}
+
+function updateBuildings() {
+  const selected = buildingFilter.value;
+  const buildings = [...new Set(state.rooms.map((room) => room.building))].sort();
+  buildingFilter.replaceChildren(new Option("All buildings", ""));
+  for (const building of buildings) buildingFilter.add(new Option(building));
+  if (buildings.includes(selected)) buildingFilter.value = selected;
 }
 
 function renderSchedule() {
@@ -98,13 +109,33 @@ function renderSchedule() {
   });
   $("#day").value = state.day;
   $("#new-reservation").disabled = state.rooms.length === 0;
+  renderBoard();
+}
 
+function renderBoard() {
   const board = $("#board");
+  const building = buildingFilter.value;
+  const organizer = organizerFilter.value.trim().toLowerCase();
+  const rooms = state.rooms.filter((room) => !building || room.building === building);
+  const roomIds = new Set(rooms.map((room) => room.id));
+  const matches = state.reservations.filter((item) =>
+    roomIds.has(item.room_id) && item.organizer.toLowerCase().includes(organizer)
+  );
+  const matchingRooms = new Set(matches.map((item) => item.room_id));
+  const matchingIds = new Set(matches.map((item) => item.id));
+  const visible = rooms.filter((room) => !organizer || matchingRooms.has(room.id));
+  const summary = $("#filter-summary");
+  summary.textContent = "";
   if (state.rooms.length === 0) {
     board.replaceChildren(element("p", "No rooms yet. Add one in Rooms.", "empty"));
     return;
   }
-  board.replaceChildren(hoursRow(), ...state.rooms.map(roomRow));
+  if (visible.length === 0) {
+    summary.textContent = "No matching reservations. Try another name, building or date.";
+  } else if (organizer || building) {
+    summary.textContent = `${matches.length} reservation${matches.length === 1 ? "" : "s"}`;
+  }
+  board.replaceChildren(hoursRow(), ...visible.map((room) => roomRow(room, matchingIds)));
 }
 
 function hoursRow() {
@@ -117,7 +148,7 @@ function hoursRow() {
   return row;
 }
 
-function roomRow(room) {
+function roomRow(room, matchingIds) {
   const row = element("div", "", "board-row");
   const label = element("div", "", "board-room");
   label.append(element("strong", room.name), element("span", `${room.capacity} seats`));
@@ -140,18 +171,19 @@ function roomRow(room) {
 
   state.reservations
     .filter((reservation) => reservation.room_id === room.id)
-    .forEach((reservation) => track.append(bookingBlock(reservation)));
+    .forEach((item) => track.append(bookingBlock(item, matchingIds.has(item.id))));
   row.append(label, track);
   return row;
 }
 
-function bookingBlock(reservation) {
+function bookingBlock(reservation, matches) {
   const start = toMinutes(reservation.start_time);
   const end = toMinutes(reservation.end_time);
   const time = `${toTime(start)}–${toTime(end)}`;
   const block = button("", () => openReservation(reservation));
-  block.append(element("span", reservation.title), element("span", time));
-  block.title = `${reservation.title}, ${time}, ${reservation.organizer}`;
+  block.disabled = !matches;
+  block.append(element("span", matches ? reservation.title : "Busy"), element("span", time));
+  block.title = matches ? `${reservation.title}, ${time}, ${reservation.organizer}` : `Busy, ${time}`;
   block.style.left = `calc(${(start / DAY_MINUTES) * 100}% + 2px)`;
   block.style.width = `calc(${((end - start) / DAY_MINUTES) * 100}% - 5px)`;
   return block;
@@ -359,6 +391,13 @@ for (const [name, time] of [["start_time", "10:00"], ["end_time", "12:00"]]) {
 for (const tab of document.querySelectorAll("nav button")) {
   tab.addEventListener("click", () => showView(tab.dataset.view));
 }
+buildingFilter.addEventListener("change", renderBoard);
+organizerFilter.addEventListener("input", renderBoard);
+$("#reset-filters").addEventListener("click", () => {
+  buildingFilter.value = "";
+  organizerFilter.value = "";
+  renderBoard();
+});
 $("#previous-day").addEventListener("click", () => moveDay(-1));
 $("#next-day").addEventListener("click", () => moveDay(1));
 $("#today").addEventListener("click", () => changeDay(toIsoDate(new Date())));

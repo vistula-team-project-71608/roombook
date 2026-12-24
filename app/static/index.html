@@ -30,6 +30,16 @@
         <button type="button" id="next-day">Next day</button>
         <label class="inline">Date <input type="date" id="day" required></label>
       </div>
+      <div class="filters" role="group" aria-label="Schedule filters">
+        <label>Building
+          <select id="building-filter"><option value="">All buildings</option></select>
+        </label>
+        <label>Organizer
+          <input type="search" id="organizer-filter" placeholder="Search by name">
+        </label>
+        <button type="button" id="reset-filters">Reset filters</button>
+        <span id="filter-summary" role="status"></span>
+      </div>
       <div class="board-scroll" tabindex="0" role="region" aria-label="Reservations by room">
         <div class="board" id="board"></div>
       </div>

@@ -198,6 +198,29 @@ main {
   margin-left: 0.75rem;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.filters label {
+  min-width: 0;
+  flex: 0 1 15rem;
+}
+
+.filters input,
+.filters select {
+  min-width: 0;
+}
+
+#filter-summary {
+  padding-block: 0.55rem;
+  color: var(--muted);
+}
+
 .board-scroll,
 .table-scroll {
   overflow-x: auto;
@@ -289,6 +312,11 @@ main {
 
 .track button:hover {
   background: var(--booking-hover);
+}
+
+.track button:disabled {
+  background: var(--line);
+  cursor: default;
 }
 
 .track button span {
@@ -442,6 +470,10 @@ dialog form {
 
   .toolbar .inline {
     margin-left: 0;
+  }
+
+  .filters label {
+    flex-basis: 100%;
   }
 
   .search label:not(.check) {
