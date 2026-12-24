@@ -9,7 +9,7 @@ RoomBook is a web application for reserving university rooms. It shows the whole
 | Student | Student ID | GitHub | Area of responsibility | Changes |
 |---|---|---|---|---|
 | Kyrylo Yun | 71608 | [vistula-team-project-71608](https://github.com/vistula-team-project-71608) | Backend: REST API, booking rules, database, API tests | [Pull Requests](https://github.com/vistula-team-project-71608/roombook/pulls?q=is%3Apr+author%3Avistula-team-project-71608) |
-| Artem Yuhai | 72709 | [vistula-team-project-72709](https://github.com/vistula-team-project-72709) | Frontend: timetable, forms, room search, mobile layout, documentation | [Pull Requests](https://github.com/vistula-team-project-71608/roombook/pulls?q=is%3Apr+author%3Avistula-team-project-72709) |
+| Artem Yuhai | 72709 | [vistula-team-project-72709](https://github.com/vistula-team-project-72709) | Frontend: timetable, building and organizer filters, forms, room search, mobile layout, documentation | [Pull Requests](https://github.com/vistula-team-project-71608/roombook/pulls?q=is%3Apr+author%3Avistula-team-project-72709) |
 
 ## Links
 
@@ -20,12 +20,21 @@ RoomBook is a web application for reserving university rooms. It shows the whole
 ## Features
 
 - Daily timetable of all rooms from 08:00 to 20:00
+- Schedule filters by building and organizer
 - Creating, changing and cancelling reservations
 - Adding, editing and deleting rooms
 - Searching for free rooms by date, time, number of people and equipment
 - Rejecting reservations that overlap, exceed the room capacity or fall in the past
 - Data stored in an SQL database and kept after a restart
 - Layout for desktop and mobile screens
+
+### Filtering the schedule
+
+Select a building to see its rooms, including those with no bookings. Type part of an organizer's name to show only rooms with matching reservations. The search ignores capitalization and spaces at the beginning and end of the name.
+
+On the first day of a fresh demo database, choose **Building A** and enter **Nowak**. Room A101 shows the mathematics lecture in yellow. The other lecture appears as a grey **Busy** block so its time slot stays occupied. Switch to **Building B** to see the no-match message.
+
+Both filters stay active when you change the date. **Reset filters** restores the full schedule for the selected day.
 
 ## Technology
 
@@ -177,6 +186,10 @@ GET /api/rooms/available?date=2027-02-15&start_time=10:00&end_time=12:00&people=
 | 422 | The submitted data is not valid |
 
 ## Screenshots
+
+### Schedule filtered by building and organizer
+
+![Room A101 with one matching lecture and another occupied slot](docs/screenshots/filters.png)
 
 ### Conflicting reservation
 
