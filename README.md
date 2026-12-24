@@ -6,10 +6,10 @@ RoomBook is a web application for reserving university rooms. It shows the whole
 
 ## Authors and contributions
 
-| Student | Student ID | GitHub | Area of responsibility | Changes |
+| Student | Student ID | GitHub | Contribution | Changes |
 |---|---|---|---|---|
-| Kyrylo Yun | 71608 | [vistula-team-project-71608](https://github.com/vistula-team-project-71608) | Backend: REST API, booking rules, database, API tests | [Pull Requests](https://github.com/vistula-team-project-71608/roombook/pulls?q=is%3Apr+author%3Avistula-team-project-71608) |
-| Artem Yuhai | 72709 | [vistula-team-project-72709](https://github.com/vistula-team-project-72709) | Frontend: timetable, building and organizer filters, forms, room search, mobile layout, documentation | [Pull Requests](https://github.com/vistula-team-project-71608/roombook/pulls?q=is%3Apr+author%3Avistula-team-project-72709) |
+| Kyrylo Yun | 71608 | [vistula-team-project-71608](https://github.com/vistula-team-project-71608) | Initial application, REST API, building filter in the rooms API | [Pull Requests](https://github.com/vistula-team-project-71608/roombook/pulls?q=is%3Apr+author%3Avistula-team-project-71608) |
+| Artem Yuhai | 72709 | [vistula-team-project-72709](https://github.com/vistula-team-project-72709) | Schedule filters by building and organizer, filter documentation and screenshots | [Pull Requests](https://github.com/vistula-team-project-71608/roombook/pulls?q=is%3Apr+author%3Avistula-team-project-72709) |
 
 ## Links
 
