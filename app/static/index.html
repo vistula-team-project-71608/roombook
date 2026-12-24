@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoomBook</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <p class="brand">RoomBook</p>
+    <nav aria-label="Main">
+      <button type="button" data-view="schedule" aria-current="page">Schedule</button>
+      <button type="button" data-view="search">Find a room</button>
+      <button type="button" data-view="rooms">Rooms</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-schedule">
+      <div class="heading">
+        <h1 id="day-title"></h1>
+        <button type="button" class="primary" id="new-reservation">New reservation</button>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="previous-day">Previous day</button>
+        <button type="button" id="today">Today</button>
+        <button type="button" id="next-day">Next day</button>
+        <label class="inline">Date <input type="date" id="day" required></label>
+      </div>
+      <div class="board-scroll" tabindex="0" role="region" aria-label="Reservations by room">
+        <div class="board" id="board"></div>
+      </div>
+      <p class="hint">Click an empty time to reserve it, or a reservation to change it.</p>
+    </section>
+
+    <section id="view-search" hidden>
+      <h1>Find a room</h1>
+      <form id="search-form" class="search">
+        <label>Date <input type="date" name="date" required></label>
+        <label>From <select name="start_time" data-times></select></label>
+        <label>To <select name="end_time" data-times></select></label>
+        <label>People <input type="number" name="people" min="1" max="500" value="10" required></label>
+        <label class="check"><input type="checkbox" name="projector"> Projector</label>
+        <label class="check"><input type="checkbox" name="computers"> Computers</label>
+        <button class="primary">Show free rooms</button>
+      </form>
+      <div id="search-results" aria-live="polite"></div>
+    </section>
+
+    <section id="view-rooms" hidden>
+      <div class="heading">
+        <h1>Rooms</h1>
+        <button type="button" class="primary" id="new-room">Add room</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Room</th><th>Building</th><th>Seats</th><th>Equipment</th><th><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody id="room-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reservation-dialog" aria-labelledby="reservation-heading">
+    <form id="reservation-form">
+      <h2 id="reservation-heading"></h2>
+      <label>Room <select name="room_id" required></select></label>
+      <label>Title <input name="title" maxlength="80" required></label>
+      <label>Organizer <input name="organizer" maxlength="80" required></label>
+      <div class="pair">
+        <label>Date <input type="date" name="date" required></label>
+        <label>People <input type="number" name="attendees" min="1" max="500" required></label>
+      </div>
+      <div class="pair">
+        <label>From <select name="start_time" data-times></select></label>
+        <label>To <select name="end_time" data-times></select></label>
+      </div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" data-delete>Cancel reservation</button>
+        <button type="button" data-close>Close</button>
+        <button class="primary">Save reservation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="room-dialog" aria-labelledby="room-heading">
+    <form id="room-form">
+      <h2 id="room-heading"></h2>
+      <label>Room number or name <input name="name" maxlength="40" required></label>
+      <label>Building <input name="building" maxlength="60" required></label>
+      <label>Seats <input type="number" name="capacity" min="1" max="500" required></label>
+      <label class="check"><input type="checkbox" name="has_projector"> Projector</label>
+      <label class="check"><input type="checkbox" name="has_computers"> Computers</label>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" data-delete>Delete room</button>
+        <button type="button" data-close>Close</button>
+        <button class="primary">Save room</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p id="message" role="status"></p>
+</body>
+</html>
